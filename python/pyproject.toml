@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rollout-ops"
+version = "1.0.0"
+description = "World-Model MLOps Control Plane: cache-aware inference fleet simulator, distributional rollout CI gate, checkpoint ancestry, bit-reproducibility audit, and GPU-hour attribution."
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+rollout-ops = "rollout_ops.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["rollout_ops*"]

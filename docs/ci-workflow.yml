@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install package and pytest
+        run: |
+          pip install -e ./python pytest
+      - name: Run Python test suite
+        run: pytest -v python/tests
+      - name: Verify CLI checkpoint CI gate blocks FP8 outlier candidate and promotes BF16 fix
+        run: |
+          python -m rollout_ops eval-gate --scenario bf16_vae_fix --format markdown
+          set +e
+          python -m rollout_ops eval-gate --scenario fp8_vae_outlier --format json > /tmp/fp8_gate.json
+          CODE=$?
+          set -e
+          test "$CODE" -eq 1
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
