@@ -28,7 +28,7 @@ export function Header({ activeTab, onSelectTab }: HeaderProps) {
           <div>
             <div className="brand-title">Rollout Ops</div>
             <div className="brand-subtitle">
-              World-Model MLOps Control Plane · Distributional CI Gate · Reproducibility Lab
+              World-Model MLOps · CI Eval · Reproducibility
             </div>
           </div>
         </div>
@@ -41,7 +41,7 @@ export function Header({ activeTab, onSelectTab }: HeaderProps) {
             data-testid="tab-fleet"
           >
             <Cpu size={15} />
-            1. Inference Fleet Control Plane
+            1. Fleet Control Plane
           </button>
           <button
             type="button"
@@ -50,7 +50,7 @@ export function Header({ activeTab, onSelectTab }: HeaderProps) {
             data-testid="tab-eval"
           >
             <Activity size={15} />
-            2. Distributional CI Eval Gate
+            2. Distributional CI Gate
           </button>
           <button
             type="button"
@@ -59,7 +59,7 @@ export function Header({ activeTab, onSelectTab }: HeaderProps) {
             data-testid="tab-lifecycle"
           >
             <GitBranch size={15} />
-            3. Ancestry, Bit-Repro &amp; GPU Spend
+            3. Ancestry &amp; Bit-Repro
           </button>
         </nav>
 

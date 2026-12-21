@@ -112,7 +112,7 @@ export function EvalGateView() {
       ctx.strokeRect(ox, oy, ox2 - ox, oy2 - oy);
       ctx.fillStyle = '#67665e';
       ctx.font = '10.5px "IBM Plex Mono", monospace';
-      ctx.fillText(obs.label, ox + 5, oy + 14);
+      ctx.fillText(obs.label, ox + 5, oy - 5);
     }
 
     // Goal target ring
